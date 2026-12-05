@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login | Hanzala Tech Hub</title>
+<meta name="description" content="Sign in to Hanzala Tech Hub, Metro Road, Karachi, and connect with us for more updates on mobiles, computers and gaming gear.">
+<meta name="theme-color" content="#101d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101d3a;--card:#1c2f5e;--field:#101d3a;--line:#2d4488;--gold:#c9a24d;--ink:#e6e9f4;--muted:#b9c0d6;--wa:#25d366;--bad:#ff8a80;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;font-family:var(--sans);color:var(--ink);background:radial-gradient(circle at 15% 0%,#1f3470,var(--navy) 55%);overflow-x:hidden;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg{display:block}
+/* background */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 16s ease-in-out infinite}
+.o1{width:320px;height:320px;left:-100px;top:-60px;background:rgba(201,162,77,.25)}
+.o2{width:380px;height:380px;right:-120px;top:30%;background:rgba(70,110,220,.35);animation-delay:-5s}
+.o3{width:300px;height:300px;left:20%;bottom:-120px;background:rgba(90,130,230,.25);animation-delay:-9s}
+.chipf{position:absolute;width:62px;height:62px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.3;animation:fl 7s ease-in-out infinite}
+.c1{left:6%;top:12%}.c2{right:7%;top:16%;animation-delay:-2s;width:76px;height:76px}.c3{left:8%;bottom:14%;animation-delay:-4s;width:72px;height:72px}.c4{right:10%;bottom:12%;animation-delay:-1s}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);animation:twinkle 3s ease-in-out infinite}
+/* layout */
+.shell{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto;padding:28px 18px 32px;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;justify-content:center}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:22px;animation:rise .8s backwards}
+.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#f0d98f);color:var(--navy);font:700 1.5rem var(--serif);display:grid;place-items:center;animation:ring 2.6s infinite}
+.brand b{font:700 1.2rem var(--serif);color:#fff}
+h1{font:700 clamp(1.9rem,8vw,2.6rem)/1.15 var(--serif);color:#fff;text-align:center;margin:0 0 12px}
+.w{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*.1s + .2s)}
+.sub{text-align:center;margin:0 0 26px;max-width:360px;background:linear-gradient(90deg,var(--muted),#fff,var(--muted));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .8s backwards,shine 5s linear infinite}
+/* card with rotating gold edge */
+.wrap{position:relative;width:100%;border-radius:26px;padding:2px;overflow:hidden;background:#243a73;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:zoom 1s .9s backwards}
+.wrap::before{content:"";position:absolute;inset:-70%;background:conic-gradient(from 0deg,transparent 0 55%,var(--gold) 80%,transparent 100%);animation:spin 6s linear infinite}
+.card{position:relative;border-radius:24px;background:var(--card);padding:26px 22px}
+.f{position:relative}
+.f input{width:100%;padding:24px 46px 8px 46px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:#fff;font:1rem var(--sans);transition:border-color .25s,box-shadow .25s}
+.f label{position:absolute;left:46px;top:17px;color:var(--muted);pointer-events:none;transition:.2s}
+.f input:focus+label,.f input:not(:placeholder-shown)+label{top:7px;font-size:.72rem;color:var(--gold)}
+.f input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,77,.25)}
+.lead{position:absolute;left:14px;top:17px;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye{position:absolute;right:6px;top:6px;width:42px;height:42px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.eye svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f.bad{animation:shake .45s}.f.bad input{border-color:var(--bad)}
+.err{color:var(--bad);font-size:.84rem;min-height:1.3em;margin:4px 2px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 18px;font-size:.92rem}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.lnk{background:none;border:0;color:var(--gold);font:700 .92rem var(--sans);cursor:pointer;text-decoration:underline;padding:4px}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 22px;border:2px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--navy);font:700 1.05rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.btn:hover::after{animation:sweep .8s}
+#go{animation:glow 2.4s infinite}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#073b1c}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.spin{display:none;width:20px;height:20px;border:3px solid rgba(16,29,58,.3);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite}
+.load .spin{display:block}.load .tx{opacity:.6}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ok{position:absolute;inset:0;border-radius:24px;background:var(--card);display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ok.show{opacity:1;pointer-events:auto}
+.ok h2{font:700 1.6rem var(--serif);color:#fff;margin:0}
+.ok p{margin:0 0 8px;color:var(--muted)}
+.ok svg{width:96px;height:96px;fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ok circle{stroke-dasharray:252;stroke-dashoffset:252}.ok path{stroke-dasharray:60;stroke-dashoffset:60}
+.ok.show circle{animation:draw .8s forwards}.ok.show path{animation:draw .5s .6s forwards}
+.ok i{position:absolute;left:50%;top:30%;width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:0}
+.ok i:nth-of-type(even){background:#fff;width:6px;height:6px}
+.ok.show i{animation:burst 1s .5s ease-out forwards}
+.foot{margin-top:22px;text-align:center;font-size:.85rem;color:var(--muted);animation:rise .9s 1.4s backwards}
+.foot p{margin:4px 0}.foot a{color:var(--gold);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.88) translateY(30px)}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(5deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,-26px) scale(1.15)}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes sweep{to{left:130%}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(201,162,77,.55)}70%,100%{box-shadow:0 0 0 16px rgba(201,162,77,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,162,77,.6)}70%,100%{box-shadow:0 0 0 14px rgba(201,162,77,0)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(120px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<svg class="chipf c1" viewBox="0 0 64 64"><rect x="19" y="6" width="26" height="52" rx="6"/><path d="M28 12h8"/></svg>
+<svg class="chipf c2" viewBox="0 0 64 64"><rect x="12" y="14" width="40" height="28" rx="4"/><path d="M5 50h54l-4-8H9z"/></svg>
+<svg class="chipf c3" viewBox="0 0 64 64"><path d="M20 22h24c9 0 14 12 14 20 0 5-4 7-8 5-4-2-6-6-10-6H24c-4 0-6 4-10 6-4 2-8 0-8-5 0-8 5-20 14-20z"/><path d="M22 30v8M18 34h8"/></svg>
+<svg class="chipf c4" viewBox="0 0 64 64"><path d="M12 38v-6a20 20 0 0140 0v6"/><rect x="8" y="36" width="10" height="16" rx="4"/><rect x="46" y="36" width="10" height="16" rx="4"/></svg>
+<span class="dot" style="left:30%;top:10%"></span><span class="dot" style="right:26%;top:20%;animation-delay:-1.5s"></span><span class="dot" style="left:72%;bottom:18%;animation-delay:-2.5s"></span><span class="dot" style="left:14%;top:52%;animation-delay:-1s"></span>
+</div>
+
+<main class="shell">
+<a class="brand" href="index.html" aria-label="Hanzala Tech Hub home"><span class="mark" aria-hidden="true">H</span><b>Hanzala Tech Hub</b></a>
+<h1 id="t">Connect with us for more updates</h1>
+<p class="sub">Sign in to hear about new arrivals, offers and stock first.</p>
+
+<div class="wrap">
+<section class="card" aria-labelledby="t">
+<form id="form" novalidate>
+<div>
+ <div class="f" id="g-u"><input id="u" placeholder=" " autocomplete="username" inputmode="email"><label for="u">Phone or email</label>
+ <svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></div>
+ <p class="err" id="e-u"></p>
+</div>
+<div>
+ <div class="f" id="g-p"><input id="p" type="password" placeholder=" " autocomplete="current-password"><label for="p">Password</label>
+ <svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+ <button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button></div>
+ <p class="err" id="e-p"></p>
+</div>
+<div class="row"><label class="chk"><input type="checkbox" id="rm"> Remember me</label><button class="lnk" type="button" id="forgot">Forgot password?</button></div>
+<button class="btn" type="submit" id="go"><span class="spin"></span><span class="tx">Sign In</span></button>
+<div class="or">or</div>
+<a class="btn wa" href="#" id="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Get updates on WhatsApp</a>
+</form>
+<div class="ok" id="ok" role="status" aria-live="polite">
+<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" transform="rotate(-90 48 48)"/><path d="M30 50l13 13 24-27"/></svg>
+<h2>You are connected</h2><p id="okm">Welcome to Hanzala Tech Hub.</p>
+<a class="btn" href="index.html">Continue to Shop</a>
+</div>
+</section>
+</div>
+
+<div class="foot">
+<p><a href="index.html">Back to Hanzala Tech Hub</a></p>
+<p>Metro Road, Karachi. Tue to Sun, 11:00 AM to 8:00 PM</p>
+<p>copy; 2026 Hanzala Tech Hub. All rights reserved.</p>
+</div>
+</main>
+
+<script>
+// Replace with the real number: country code 92, no spaces, no plus sign
+var WA_NUMBER="920000000000";
+function wa(t){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t)}
+var $=function(i){return document.getElementById(i)};
+var h=$("t");h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>'}).join(" ");
+var w=$("wa");w.href=wa("Assalam o Alaikum! I would like to get updates from Hanzala Tech Hub.");w.target="_blank";w.rel="noopener";
+$("forgot").onclick=function(){window.open(wa("Assalam o Alaikum! I forgot my password for Hanzala Tech Hub. Please help me reset it."),"_blank","noopener")};
+$("eye").onclick=function(){var p=$("p"),s=p.type=="password";p.type=s?"text":"password";$("slash").style.display=s?"block":"none";this.setAttribute("aria-label",s?"Hide password":"Show password")};
+try{var sv=localStorage.getItem("hth_user");if(sv){$("u").value=sv;$("rm").checked=true}}catch(e){}
+var ok=$("ok");for(var k=0;k<12;k++){var d=document.createElement("i");d.style.setProperty("--a",k*30+"deg");ok.appendChild(d)}
+function bad(g,e,m){var f=$(g);f.classList.remove("bad");void f.offsetWidth;if(m){f.classList.add("bad")}$(e).textContent=m||""}
+$("form").addEventListener("submit",function(ev){ev.preventDefault();
+var u=$("u").value.trim(),p=$("p").value;
+var isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u),isPh=u.replace(/\D/g,"").length>=10&&/^[+\d\s-]+$/.test(u);
+bad("g-u","e-u",!u?"Enter your phone number or email.":(!isMail&&!isPh)?"Enter a valid phone number or email address.":"");
+bad("g-p","e-p",!p?"Enter your password.":p.length<6?"Password must be at least 6 characters.":"");
+if($("g-u").classList.contains("bad")){$("u").focus();return}
+if($("g-p").classList.contains("bad")){$("p").focus();return}
+try{if($("rm").checked)localStorage.setItem("hth_user",u);else localStorage.removeItem("hth_user")}catch(e){}
+var b=$("go");b.classList.add("load");
+setTimeout(function(){b.classList.remove("load");$("okm").textContent="Welcome back, "+(isMail?u.split("@")[0]:"valued customer")+".";ok.classList.add("show")},1400)});
+</script>
+</body>
+</html>

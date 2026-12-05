@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanzala Tech Hub | Mobiles, Computers & Gaming</title>
+<meta name="description" content="Hanzala Tech Hub, Metro road, Karachi. Explore smartphones, computers, laptops, gaming gear and accessories. Order and ask on WhatsApp.">
+<meta name="theme-color" content="#101d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="progress" id="prog"></div>
+
+<header>
+  <div class="wrap bar">
+
+    <a class="brand" href="#top">
+  <img src="img.png" alt="Logo" class="brand-logo">
+  Hanzala Tech Hub
+</a>
+
+    <button class="burger" id="burger"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="menu" aria-label="Main">
+
+      <!-- Products Dropdown -->
+      <div class="nav-drop">
+        <a href="#products" class="products-trigger">
+          Products <span aria-hidden="true">▾</span>
+        </a>
+
+        <div class="drop-menu">
+          <a href="mobile.html">📱 Mobiles</a>
+          <a href="computers.html">💻 Computers & Laptops</a>
+          <a href="gaming.html">🎮 Gaming</a>
+          <a href="accessories.html">🎧 Accessories</a>
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a class="btn sm ghost" href="indexlogin.html">Login</a>
+      <a class="btn sm" href="#order">Order Now</a>
+
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>Upgrade your world with Hanzala Tech Hub.</h1>
+   <p class="tag">Smart shop. Feel happy.</p>
+   <p class="loc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c9a24d" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Visit us on Metro Road, Karachi</p>
+   <div class="cta">
+    <a class="btn pulse" href="#products">Explore Products</a>
+    <a class="btn wa" data-wa href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+   </div>
+  </div>
+  <div class="art" role="img" aria-label="Illustration of a laptop, a phone and a game controller">
+   <div class="glow"></div><i class="sp" style="left:6%;top:8%"></i><i class="sp" style="right:10%;top:4%;animation-delay:-1s"></i><i class="sp" style="left:2%;bottom:30%;animation-delay:-2s;width:9px;height:9px"></i><i class="sp" style="right:2%;bottom:22%;animation-delay:-.6s;width:9px;height:9px"></i>
+   <div class="lap"><div class="scr"></div><div class="base"></div></div>
+   <div class="ph"></div>
+   <div class="pad"><i class="dp1"></i><i class="dp2"></i><i class="b1"></i><i class="b2"></i></div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tr" id="tr"></div></div>
+
+<section id="products" class="alt">
+ <div class="wrap">
+  <div class="sec-head reveal"><h2>Our products</h2><p>Pick a category, then tap Order Now to start your enquiry.</p></div>
+  <div class="tabs" role="tablist" aria-label="Product categories" id="tabs">
+   <button class="tab" role="tab" aria-selected="true" data-f="All">All</button>
+   <button class="tab" role="tab" aria-selected="false" data-f="Mobiles">Mobiles</button>
+   <button class="tab" role="tab" aria-selected="false" data-f="Computers">Computers</button>
+   <button class="tab" role="tab" aria-selected="false" data-f="Gaming">Gaming</button>
+   <button class="tab" role="tab" aria-selected="false" data-f="Accessories">Accessories</button>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <div class="sec-head reveal"><h2>Why choose us</h2><p>A friendly local shop that makes buying tech simple.</p></div>
+  <div class="why">
+   <div class="card reveal"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a24d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div><h3>Helpful Guidance</h3><p>We explain the options in plain words so you pick what fits you.</p></div>
+   <div class="card reveal"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a24d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Tech in One Place</h3><p>Phones, computers, gaming gear and accessories under one roof.</p></div>
+   <div class="card reveal"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a24d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Quality Focus</h3><p>We stock products we are happy to stand behind.</p></div>
+   <div class="card reveal"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a24d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Quick Response</h3><p>Message us on WhatsApp and get a reply fast.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="order" class="alt">
+ <div class="wrap">
+  <div class="sec-head reveal" style="margin-inline:auto;text-align:center"><h2>Send an enquiry</h2><p>Fill in the form and we will open WhatsApp with your message ready.</p></div>
+  <form class="formbox reveal" id="form" novalidate>
+   <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+   <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><div class="err" id="e-phone"></div></div>
+   <div class="field"><label for="category">Category</label>
+    <select id="category" name="category"><option>Mobiles</option><option>Computers</option><option>Gaming</option><option>Accessories</option><option>Other</option></select></div>
+   <div class="field"><label for="product">Product / model</label><input id="product" name="product" required><div class="err" id="e-product"></div></div>
+   <div class="field"><label for="details">Details <small>(optional)</small></label><textarea id="details" name="details" rows="3"></textarea></div>
+   <button class="btn wa big pulse" type="submit">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#073b1c" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+    Send Enquiry on WhatsApp</button>
+  </form>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap contact">
+  <div class="reveal">
+   <h2>Visit us</h2>
+   <p><strong>Address:</strong> Metro Road, Karachi</p>
+   <ul class="hours" aria-label="Opening hours">
+    <li><span>Tuesday to Sunday</span><span>11:00 AM to 8:00 PM</span></li>
+    <li><span>Monday</span><span class="closed">Closed</span></li>
+   </ul>
+   <div class="row">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Metro%20road%2C%20Karachi" target="_blank" rel="noopener">Get Directions</a>
+    <a class="btn wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp Us</a>
+   </div>
+  </div>
+  <div class="card reveal" aria-hidden="true" style="justify-content:center;align-items:center;min-height:180px;background:linear-gradient(135deg,#1c2f5e,#223a75);border-top-color:var(--gold)">
+   <svg width="64" height="64" viewBox="0 0 24 24" fill="#c9a24d"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+   <b style="font:700 1.2rem var(--serif);color:#fff">Metro Road, Karachi</b>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><b>Hanzala Tech Hub</b><div class="t">Smart shop. Feel happy.</div><small>&copy; 2026 Hanzala Tech Hub. All rights reserved.</small></div>
+</footer>
+
+<a class="float" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+ <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+</a>
+<script src="script.js"></script>
+</body>
+</html>
